@@ -5,3 +5,6 @@ catalog_text.txt
 boxes.json
 _*
 build_site.py
+deploy_api.py
+init_repo.py
+
