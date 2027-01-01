@@ -2000,6 +2000,20 @@ const burger = document.getElementById("burger");
 const menu = document.getElementById("menu");
 burger.addEventListener("click", () => menu.classList.toggle("open"));
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+document.addEventListener("click", e=>{
+  const a = e.target.closest("a[href]");
+  if(!a) return;
+  let loc = 'other';
+  if(a.closest('.contact-strip')) loc='strip';
+  else if(a.closest('.wa-fab')) loc='fab';
+  else if(a.closest('.cta')) loc='cta';
+  else if(a.closest('footer')) loc='footer';
+  else if(a.closest('.modal')) loc='modal';
+  if(a.href.includes("wa.me")) gaEvent('contact_click', {channel:'whatsapp', location:loc});
+  else if(a.href.startsWith("mailto:")) gaEvent('contact_click', {channel:'email', location:loc});
+  else if(a.getAttribute("href") && a.getAttribute("href").startsWith("#"))
+    gaEvent('nav_click', {link_text: a.textContent.trim(), link_href: a.getAttribute("href"), location:loc});
+});
 renderGrids();
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
